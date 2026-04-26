@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AusMigrate Pro™ — Australian Migration & Visa Advisory</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇦🇺</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A1628;
+            --navy-light: #162040;
+            --navy-mid: #1B2A4A;
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --gold-dark: #A88B3D;
+            --teal: #2EC4B6;
+            --teal-dark: #1A9E92;
+            --white: #FFFFFF;
+            --off-white: #F7F8FC;
+            --light-gray: #EEF0F6;
+            --mid-gray: #9BA4B5;
+            --dark-gray: #4A5568;
+            --text: #1A202C;
+            --success: #38B2AC;
+            --warning: #ECC94B;
+            --danger: #FC8181;
+            --danger-dark: #E53E3E;
+            --info: #63B3ED;
+            --shadow-sm: 0 1px 3px rgba(10,22,40,0.08);
+            --shadow-md: 0 4px 14px rgba(10,22,40,0.1);
+            --shadow-lg: 0 10px 30px rgba(10,22,40,0.12);
+            --shadow-xl: 0 20px 50px rgba(10,22,40,0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+            --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; background:var(--off-white); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 40%, var(--navy-mid) 100%);
+            color:var(--white); padding:28px 30px; position:relative; overflow:hidden;
+        }
+        .header::before {
+            content:''; position:absolute; top:-50%; right:-10%; width:500px; height:500px;
+            background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+            border-radius:50%;
+        }
+        .header::after {
+            content:''; position:absolute; bottom:-40%; left:20%; width:400px; height:400px;
+            background: radial-gradient(circle, rgba(46,196,182,0.06) 0%, transparent 70%);
+            border-radius:50%;
+        }
+        .header-inner { max-width:1400px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; position:relative; z-index:1; }
+        .header-left { display:flex; align-items:center; gap:15px; }
+        .logo-icon { width:50px; height:50px; background:linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:1.8em; box-shadow:0 4px 12px rgba(201,168,76,0.3); }
+        .header h1 { font-size:1.8em; font-weight:800; letter-spacing:-0.5px; }
+        .header h1 span { color:var(--gold); }
+        .header-subtitle { font-size:0.85em; opacity:0.7; font-weight:300; }
+        .header-right { text-align:right; font-size:0.78em; opacity:0.6; }
+        .header-badge { display:inline-block; background:rgba(201,168,76,0.15); border:1px solid rgba(201,168,76,0.3); padding:3px 12px; border-radius:20px; font-size:0.8em; color:var(--gold-light); margin-top:5px; }
+
+        /* ===== LAYOUT ===== */
+        .container { display:flex; min-height:calc(100vh - 100px); }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width:260px; background:var(--navy); color:var(--white); padding:20px 12px;
+            position:sticky; top:0; height:100vh; overflow-y:auto; z-index:10;
+            border-right:1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar::-webkit-scrollbar { width:4px; }
+        .sidebar::-webkit-scrollbar-thumb { background:var(--navy-mid); border-radius:4px; }
+        .sidebar-section { margin-bottom:20px; }
+        .sidebar-label { font-size:0.7em; text-transform:uppercase; letter-spacing:1.5px; color:var(--mid-gray); padding:0 14px; margin-bottom:8px; font-weight:600; }
+        .nav-item {
+            padding:11px 14px; margin:2px 0; border-radius:var(--radius-sm); cursor:pointer;
+            font-size:0.88em; transition:var(--transition); display:flex; align-items:center; gap:10px;
+            color:rgba(255,255,255,0.7); font-weight:500;
+        }
+        .nav-item:hover { background:var(--navy-light); color:var(--white); transform:translateX(3px); }
+        .nav-item.active { background:linear-gradient(135deg, var(--gold-dark), var(--gold)); color:var(--navy); font-weight:700; box-shadow:0 4px 12px rgba(201,168,76,0.25); }
+        .nav-icon { font-size:1.1em; width:22px; text-align:center; }
+        .sidebar-footer { margin-top:auto; padding:15px 14px; border-top:1px solid rgba(255,255,255,0.08); }
+        .sidebar-footer p { font-size:0.73em; color:var(--mid-gray); margin:3px 0; }
+        .sidebar-footer a { color:var(--gold); text-decoration:none; }
+        .sidebar-footer a:hover { text-decoration:underline; }
+
+        /* ===== MAIN CONTENT ===== */
+        .main { flex:1; padding:28px 32px; max-width:1140px; }
+        .page { display:none; }
+        .page.active { display:block; animation:fadeIn 0.4s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+        /* ===== TYPOGRAPHY ===== */
+        h2 { font-size:1.6em; font-weight:800; color:var(--navy); margin-bottom:4px; letter-spacing:-0.3px; }
+        h3 { font-size:1.15em; font-weight:700; color:var(--navy); margin-bottom:4px; }
+        .page-desc { color:var(--mid-gray); font-size:0.9em; margin-bottom:20px; }
+
+        /* ===== CARDS ===== */
+        .card {
+            background:var(--white); border-radius:var(--radius); padding:22px; margin:14px 0;
+            box-shadow:var(--shadow-sm); border:1px solid var(--light-gray); transition:var(--transition);
+        }
+        .card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .card h3 { color:var(--navy); }
+        .card p { color:var(--dark-gray); font-size:0.9em; }
+
+        .card-accent { border-left:4px solid var(--gold); }
+        .card-teal { border-left:4px solid var(--teal); }
+
+        .eligible-card {
+            background:linear-gradient(135deg, #F0FFF4 0%, #C6F6D5 100%);
+            border:1px solid #9AE6B4; border-left:5px solid var(--success);
+            border-radius:var(--radius); padding:18px; margin:12px 0;
+        }
+        .eligible-card h4 { color:#22543D; font-weight:700; }
+        .eligible-card p { color:#2D3748; font-size:0.88em; }
+
+        .not-eligible-card {
+            background:linear-gradient(135deg, #FFF5F5 0%, #FED7D7 100%);
+            border:1px solid #FEB2B2; border-left:5px solid var(--danger);
+            border-radius:var(--radius); padding:14px; margin:8px 0;
+        }
+        .not-eligible-card h4 { color:#742A2A; }
+
+        .warning-card {
+            background:linear-gradient(135deg, #FFFFF0 0%, #FEFCBF 100%);
+            border:1px solid #F6E05E; border-left:5px solid var(--warning);
+            border-radius:var(--radius); padding:14px; margin:10px 0;
+        }
+
+        .info-card {
+            background:linear-gradient(135deg, #EBF8FF 0%, #BEE3F8 100%);
+            border:1px solid #90CDF4; border-left:5px solid var(--info);
+            border-radius:var(--radius); padding:14px; margin:10px 0;
+        }
+
+        /* ===== METRICS ===== */
+        .metrics { display:grid; grid-template-columns:repeat(auto-fit, minmax(175px,1fr)); gap:14px; margin:18px 0; }
+        .metric {
+            background:var(--white); border-radius:var(--radius); padding:22px 18px; text-align:center;
+            box-shadow:var(--shadow-sm); border:1px solid var(--light-gray); transition:var(--transition);
+        }
+        .metric:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); }
+        .metric .value { font-size:2.2em; font-weight:800; background:linear-gradient(135deg, var(--navy), var(--teal)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .metric .label { font-size:0.78em; color:var(--mid-gray); margin-top:4px; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+
+        /* ===== POINTS CIRCLE ===== */
+        .pts-circle {
+            width:200px; height:200px; border-radius:50%; display:flex; flex-direction:column;
+            align-items:center; justify-content:center; margin:15px auto; font-weight:800;
+            box-shadow:var(--shadow-lg); transition:var(--transition); position:relative;
+            background:var(--white);
+        }
+        .pts-circle .pts-num { font-size:3.2em; line-height:1; }
+        .pts-circle .pts-label { font-size:0.8em; font-weight:500; margin-top:2px; }
+
+        /* ===== FORMS ===== */
+        .form-group { margin:14px 0; }
+        .form-group label { display:block; margin-bottom:5px; font-weight:600; color:var(--navy); font-size:0.88em; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+
+        select, input[type="text"], input[type="number"], textarea {
+            width:100%; padding:11px 14px; border:2px solid var(--light-gray); border-radius:var(--radius-sm);
+            font-size:0.9em; font-family:inherit; transition:var(--transition); background:var(--white);
+        }
+        select:focus, input:focus, textarea:focus { border-color:var(--gold); outline:none; box-shadow:0 0 0 3px rgba(201,168,76,0.15); }
+
+        input[type="range"] { width:100%; accent-color:var(--gold); margin:5px 0; height:6px; }
+        .range-val {
+            display:inline-block; background:var(--navy); color:var(--gold-light);
+            padding:2px 10px; border-radius:20px; font-size:0.8em; font-weight:700;
+        }
+
+        .cb-label { display:flex; align-items:center; padding:7px 0; cursor:pointer; font-size:0.9em; gap:8px; }
+        .cb-label input[type="checkbox"] { accent-color:var(--gold); width:18px; height:18px; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            background:linear-gradient(135deg, var(--navy), var(--navy-light)); color:var(--white);
+            border:none; padding:13px 28px; border-radius:var(--radius-sm); font-size:0.92em;
+            cursor:pointer; width:100%; font-weight:700; transition:var(--transition);
+            font-family:inherit; letter-spacing:0.3px;
+        }
+        .btn:hover { background:linear-gradient(135deg, var(--gold-dark), var(--gold)); color:var(--navy); transform:translateY(-2px); box-shadow:var(--shadow-md); }
+        .btn-gold { background:linear-gradient(135deg, var(--gold-dark), var(--gold)); color:var(--navy); }
+        .btn-gold:hover { background:linear-gradient(135deg, var(--navy), var(--navy-light)); color:var(--white); }
+        .btn-sm { padding:7px 16px; width:auto; font-size:0.82em; }
+        .btn-outline { background:transparent; border:2px solid var(--navy); color:var(--navy); }
+        .btn-outline:hover { background:var(--navy); color:var(--white); }
+
+        /* ===== TABLE ===== */
+        table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
+        th { background:var(--navy); color:var(--white); padding:12px 14px; text-align:left; font-size:0.85em; font-weight:600; letter-spacing:0.3px; }
+        td { padding:11px 14px; border-bottom:1px solid var(--light-gray); font-size:0.88em; background:var(--white); }
+        tr:hover td { background:var(--off-white); }
+
+        /* ===== BREAKDOWN BARS ===== */
+        .bd-item { display:flex; align-items:center; margin:7px 0; }
+        .bd-label { width:170px; font-size:0.85em; font-weight:500; color:var(--dark-gray); flex-shrink:0; }
+        .bd-bar-bg { flex:1; background:var(--light-gray); border-radius:20px; height:26px; margin:0 10px; overflow:hidden; }
+        .bd-bar { height:100%; background:linear-gradient(90deg, var(--navy), var(--teal)); border-radius:20px; display:flex; align-items:center; justify-content:center; color:white; font-size:0.75em; font-weight:700; transition:width 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .bd-pts { width:32px; text-align:right; font-weight:800; color:var(--navy); font-size:0.95em; }
+
+        /* ===== CHAT ===== */
+        .chat-box { background:var(--white); border-radius:var(--radius); padding:18px; max-height:480px; overflow-y:auto; margin:14px 0; border:1px solid var(--light-gray); }
+        .chat-msg { margin:10px 0; padding:12px 16px; border-radius:var(--radius); max-width:82%; line-height:1.5; font-size:0.9em; }
+        .chat-user { background:linear-gradient(135deg, var(--navy), var(--navy-light)); color:var(--white); margin-left:auto; border-bottom-right-radius:4px; }
+        .chat-bot { background:var(--off-white); border:1px solid var(--light-gray); border-bottom-left-radius:4px; }
+        .chat-row { display:flex; gap:10px; margin-top:12px; }
+        .chat-row input { flex:1; }
+        .chat-row button { width:auto; padding:11px 24px; }
+        .qbtns { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+        .qbtn {
+            background:var(--white); border:1px solid var(--light-gray); padding:6px 14px;
+            border-radius:20px; cursor:pointer; font-size:0.8em; transition:var(--transition);
+            font-family:inherit; font-weight:500; color:var(--dark-gray);
+        }
+        .qbtn:hover { background:var(--navy); color:var(--white); border-color:var(--navy); }
+
+        /* ===== COLLAPSIBLE ===== */
+        .coll {
+            cursor:pointer; padding:13px 16px; background:var(--white); border:1px solid var(--light-gray);
+            border-radius:var(--radius-sm); margin:5px 0; display:flex; justify-content:space-between;
+            align-items:center; transition:var(--transition); font-size:0.9em;
+        }
+        .coll:hover { background:var(--off-white); border-color:var(--gold); }
+        .coll-body { display:none; padding:14px 16px; border:1px solid var(--light-gray); border-top:none; border-radius:0 0 var(--radius-sm) var(--radius-sm); background:var(--white); }
+        .coll-body.open { display:block; }
+
+        /* ===== RESULT HEADER ===== */
+        .res-hdr { background:var(--navy); color:var(--white); padding:12px 20px; border-radius:var(--radius-sm); margin:22px 0 12px; font-weight:700; }
+
+        /* ===== DEMAND BADGE ===== */
+        .demand-badge { display:inline-block; padding:2px 10px; border-radius:20px; font-size:0.72em; font-weight:700; color:white; }
+        .demand-critical { background:#E53E3E; } .demand-veryhigh { background:#DD6B20; }
+        .demand-high { background:#38A169; } .demand-medium { background:#D69E2E; }
+        .demand-low { background:#718096; }
+
+        /* ===== VISA TAB ===== */
+        .vtabs { display:flex; gap:3px; margin:14px 0; flex-wrap:wrap; }
+        .vtab { padding:9px 18px; background:var(--light-gray); border-radius:var(--radius-sm) var(--radius-sm) 0 0; cursor:pointer; font-size:0.85em; font-weight:600; transition:var(--transition); font-family:inherit; border:none; }
+        .vtab.active { background:var(--navy); color:var(--white); }
+        .vtab:hover:not(.active) { background:var(--gold-light); }
+        .vtab-content { display:none; } .vtab-content.active { display:block; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px) {
+            .container { flex-direction:column; }
+            .sidebar { width:100%; height:auto; position:relative; display:flex; flex-wrap:wrap; padding:10px; gap:4px; }
+            .sidebar-section { margin:0; display:flex; flex-wrap:wrap; gap:4px; }
+            .sidebar-label { display:none; }
+            .nav-item { padding:8px 12px; font-size:0.82em; }
+            .sidebar-footer { display:none; }
+            .main { padding:15px; }
+            .form-row { grid-template-columns:1fr; }
+            .header-inner { flex-direction:column; text-align:center; gap:10px; }
+            .header-right { text-align:center; }
+            .metrics { grid-template-columns:1fr 1fr; }
+        }
+
+        @media print { .sidebar,.header,.btn { display:none; } .main { padding:0; } }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <div class="header-inner">
+        <div class="header-left">
+            <div class="logo-icon">🇦🇺</div>
+            <div>
+                <h1>AusMigrate <span>Pro</span>™</h1>
+                <div class="header-subtitle">Australian Migration & Visa Advisory Platform</div>
+            </div>
+        </div>
+        <div class="header-right">
+            Program Year 2024-2025<br>
+            <div class="header-badge">Data Updated: July 2025</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== LAYOUT ===== -->
+<div class="container">
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+    <div class="sidebar-section">
+        <div class="sidebar-label">Main Tools</div>
+        <div class="nav-item active" onclick="go('dashboard',this)"><span class="nav-icon">🏠</span>Dashboard</div>
+        <div class="nav-item" onclick="go('points',this)"><span class="nav-icon">📊</span>Points Calculator</div>
+        <div class="nav-item" onclick="go('assess',this)"><span class="nav-icon">✅</span>Full Assessment</div>
+        <div class="nav-item" onclick="go('occ',this)"><span class="nav-icon">🔍</span>Occupation Search</div>
+    </div>
+    <div class="sidebar-section">
+        <div class="sidebar-label">Resources</div>
+        <div class="nav-item" onclick="go('states',this)"><span class="nav-icon">🏛️</span>State Guide</div>
+        <div class="nav-item" onclick="go('docs',this)"><span class="nav-icon">📝</span>Document Checklist</div>
+        <div class="nav-item" onclick="go('costs',this)"><span class="nav-icon">💰</span>Cost Estimator</div>
+        <div class="nav-item" onclick="go('chat',this)"><span class="nav-icon">💬</span>Ask Advisor</div>
+        <div class="nav-item" onclick="go('visas',this)"><span class="nav-icon">📋</span>Visa Encyclopedia</div>
+    </div>
+    <div class="sidebar-footer">
+        <p>⚠️ General guidance only.</p>
+        <p><a href="https://www.mara.gov.au/" target="_blank">Find MARA Agent →</a></p>
+        <p><a href="https://immi.homeaffairs.gov.au" target="_blank">Home Affairs →</a></p>
+    </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="pg-dashboard" class="page active">
+    <h2>Welcome to AusMigrate Pro™</h2>
+    <p class="page-desc">Your professional Australian migration assessment platform</p>
+    <div class="metrics">
+        <div class="metric"><div class="value">15+</div><div class="label">Visa Types</div></div>
+        <div class="metric"><div class="value">55+</div><div class="label">Occupations</div></div>
+        <div class="metric"><div class="value">8</div><div class="label">States & Territories</div></div>
+        <div class="metric"><div class="value">185K</div><div class="label">Program Places</div></div>
+    </div>
+    <div class="form-row">
+        <div>
+            <h3 style="margin:12px 0 8px">🎯 Quick Start</h3>
+            <div class="card card-accent" onclick="go('points')" style="cursor:pointer"><h3>📊 Points Calculator</h3><p>Instant GSM score with visual breakdown & improvement strategies</p></div>
+            <div class="card card-accent" onclick="go('assess')" style="cursor:pointer"><h3>✅ Full Assessment</h3><p>Complete eligibility check across all visa types + downloadable report</p></div>
+            <div class="card card-accent" onclick="go('occ')" style="cursor:pointer"><h3>🔍 Occupation Search</h3><p>Find ANZSCO codes, assessing authorities & state nomination status</p></div>
+            <div class="card card-accent" onclick="go('chat')" style="cursor:pointer"><h3>💬 Ask Advisor</h3><p>Instant answers to migration questions — available 24/7</p></div>
+        </div>
+        <div>
+            <h3 style="margin:12px 0 8px">📢 Key Updates 2024-25</h3>
+            <div class="info-card">
+                <ul style="padding-left:18px;line-height:2;font-size:0.9em">
+                    <li><b>185,000 places</b> in 2024-25 migration program</li>
+                    <li><b>Skills in Demand visa</b> replacing 482 (transitioning)</li>
+                    <li><b>Genuine Student</b> requirement for visa 500</li>
+                    <li><b>Student visa fee</b> increased to $1,600</li>
+                    <li><b>IELTS 6.0</b> minimum for student visas</li>
+                    <li><b>491→191</b> income threshold: $53,900/yr</li>
+                    <li><b>Age cap 35</b> for some 485 graduate visas</li>
+                </ul>
+            </div>
+            <div class="card card-teal">
+                <h3>📊 Program Breakdown</h3>
+                <div style="margin:10px 0">
+                    <div style="margin:6px 0"><div style="display:flex;align-items:center;gap:8px"><div style="width:70%;background:linear-gradient(90deg,var(--navy),var(--teal));height:28px;border-radius:6px;display:flex;align-items:center;padding-left:10px;color:white;font-size:0.82em;font-weight:600">Skilled: 132,850 (72%)</div></div></div>
+                    <div style="margin:6px 0"><div style="display:flex;align-items:center;gap:8px"><div style="width:28%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));height:28px;border-radius:6px;display:flex;align-items:center;padding-left:10px;font-size:0.82em;font-weight:600">Family: 52,500</div></div></div>
+                    <div style="margin:6px 0"><div style="display:flex;align-items:center;gap:8px"><div style="width:8%;min-width:90px;background:var(--mid-gray);height:28px;border-radius:6px;display:flex;align-items:center;padding-left:10px;color:white;font-size:0.82em;font-weight:600">Other: 3,150</div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- POINTS CALCULATOR -->
+<div id="pg-points" class="page">
+    <h2>📊 Points Calculator</h2>
+    <p class="page-desc">General Skilled Migration — Visas 189, 190, 491 · Minimum 65 points</p>
+    <div class="form-row">
+        <div>
+            <h3>Personal Details</h3>
+            <div class="form-group"><label>📅 Age at invitation</label><input type="range" id="pts-age" min="16" max="55" value="30" oninput="calcPts()"><span class="range-val" id="pav">30 yrs</span></div>
+            <div class="form-group"><label>🗣️ English Level</label><select id="pts-eng" onchange="calcPts()"><option value="20">Superior (IELTS 8+/PTE 79+) — 20 pts</option><option value="10" selected>Proficient (IELTS 7+/PTE 65+) — 10 pts</option><option value="0">Competent (IELTS 6+/PTE 50+) — 0 pts</option><option value="-1">Functional — NOT ELIGIBLE</option></select></div>
+            <div class="form-group"><label>🎓 Education</label><select id="pts-edu" onchange="calcPts()"><option value="20">Doctorate (PhD) — 20 pts</option><option value="15" selected>Bachelor's Degree — 15 pts</option><option value="10">Diploma / Trade — 10 pts</option></select></div>
+            <div class="form-group"><label>🌍 Overseas skilled experience</label><input type="range" id="pts-oe" min="0" max="15" value="3" oninput="calcPts()"><span class="range-val" id="poev">3 yrs</span></div>
+            <div class="form-group"><label>🦘 Australian skilled experience</label><input type="range" id="pts-ae" min="0" max="15" value="0" oninput="calcPts()"><span class="range-val" id="paev">0 yrs</span></div>
+        </div>
+        <div>
+            <h3>Bonus Factors</h3>
+            <label class="cb-label"><input type="checkbox" id="cb-as" onchange="calcPts()">🎓 Australian Study (2+ years) — 5 pts</label>
+            <label class="cb-label"><input type="checkbox" id="cb-st" onchange="calcPts()">🔬 STEM Masters/PhD from AU — 10 pts</label>
+            <label class="cb-label"><input type="checkbox" id="cb-rs" onchange="calcPts()">🌾 Regional study — 5 pts</label>
+            <label class="cb-label"><input type="checkbox" id="cb-na" onchange="calcPts()">🌐 NAATI credential — 5 pts</label>
+            <label class="cb-label"><input type="checkbox" id="cb-py" onchange="calcPts()">📋 Professional Year — 5 pts</label>
+            <div class="form-group" style="margin-top:12px"><label>💑 Partner</label><select id="pts-p" onchange="calcPts()"><option value="10">Single / No partner — 10 pts</option><option value="10">Partner: Skills+English+Age — 10 pts</option><option value="5">Partner: Competent English only — 5 pts</option><option value="10">Partner: AU Citizen/PR — 10 pts</option><option value="0">Partner: No criteria met — 0 pts</option></select></div>
+        </div>
+    </div>
+    <div class="form-row" style="margin-top:18px">
+        <div style="text-align:center">
+            <div class="pts-circle" id="pc" style="border:5px solid var(--success);color:var(--success);">
+                <span class="pts-num" id="pt">75</span>
+                <span class="pts-label" id="ps">Points</span>
+            </div>
+            <div style="margin-top:12px;font-size:0.95em" id="v189"></div>
+            <div style="margin:4px;font-size:0.95em" id="v190"></div>
+            <div style="margin:4px;font-size:0.95em" id="v491"></div>
+        </div>
+        <div><h3>Points Breakdown</h3><div id="pbd"></div></div>
+    </div>
+    <div id="ptips"></div>
+</div>
+
+<!-- FULL ASSESSMENT -->
+<div id="pg-assess" class="page">
+    <h2>✅ Complete Migration Assessment</h2>
+    <p class="page-desc">Full eligibility check across all visa types with downloadable professional report</p>
+    <div class="form-row">
+        <div>
+            <div class="form-group"><label>Full Name</label><input type="text" id="an" placeholder="e.g. John Smith"></div>
+            <div class="form-group"><label>📅 Age</label><input type="range" id="aa" min="16" max="65" value="30" oninput="document.getElementById('aav').textContent=this.value+' yrs'"><span class="range-val" id="aav">30 yrs</span></div>
+            <div class="form-group"><label>🗣️ English</label><select id="ae"><option value="Superior">Superior</option><option value="Proficient" selected>Proficient</option><option value="Competent">Competent</option><option value="Functional">Functional</option></select></div>
+            <div class="form-group"><label>🎓 Education</label><select id="aed"><option value="PhD">Doctorate (PhD)</option><option value="Bachelor" selected>Bachelor's Degree</option><option value="Diploma">Diploma / Trade</option></select></div>
+        </div>
+        <div>
+            <div class="form-group"><label>🌍 Overseas experience</label><input type="range" id="aoe" min="0" max="20" value="4" oninput="document.getElementById('aoev').textContent=this.value+' yrs'"><span class="range-val" id="aoev">4 yrs</span></div>
+            <div class="form-group"><label>🦘 AU experience</label><input type="range" id="aae" min="0" max="15" value="0" oninput="document.getElementById('aaev').textContent=this.value+' yrs'"><span class="range-val" id="aaev">0 yrs</span></div>
+            <div class="form-group"><label>🔧 Occupation</label><select id="aocc"><option value="MLTSSL">Software Engineer (261313) - MLTSSL</option><option value="MLTSSL">Civil Engineer (233211) - MLTSSL</option><option value="MLTSSL">Registered Nurse (254111) - MLTSSL</option><option value="MLTSSL">Accountant (221111) - MLTSSL</option><option value="MLTSSL">Electrician (341111) - MLTSSL</option><option value="MLTSSL">Secondary Teacher (241411) - MLTSSL</option><option value="MLTSSL">Chef (351311) - MLTSSL</option><option value="STSOL">Primary Teacher (241211) - STSOL</option><option value="STSOL">Marketing Specialist - STSOL</option></select></div>
+            <label class="cb-label"><input type="checkbox" id="aemp">💼 Have employer sponsor</label>
+            <label class="cb-label"><input type="checkbox" id="apar">💑 Have AU citizen/PR partner</label>
+            <label class="cb-label"><input type="checkbox" id="aas">🎓 Australian study (2+ years)</label>
+        </div>
+    </div>
+    <button class="btn btn-gold" onclick="runAssess()">🔍 Run Full Assessment</button>
+    <div id="ares"></div>
+</div>
+
+<!-- OCCUPATION SEARCH -->
+<div id="pg-occ" class="page">
+    <h2>🔍 Occupation Search</h2>
+    <p class="page-desc">Find your ANZSCO code, assessing authority, and visa eligibility</p>
+    <div class="form-row">
+        <div class="form-group"><label>Search</label><input type="text" id="os" placeholder="e.g. Software Engineer, 261313, Nurse" oninput="sOcc()"></div>
+        <div class="form-group"><label>Category</label><select id="oc" onchange="sOcc()"><option value="">All</option><option>ICT</option><option>Engineering</option><option>Healthcare</option><option>Accounting</option><option>Education</option><option>Trades</option><option>Management</option><option>Science</option></select></div>
+    </div>
+    <div id="ores"></div>
+</div>
+
+<!-- STATE GUIDE -->
+<div id="pg-states" class="page">
+    <h2>🏛️ State & Territory Nomination Guide</h2>
+    <p class="page-desc">Compare nomination programs across all states and territories</p>
+    <table>
+        <tr><th>State</th><th>Capital</th><th>All Regional</th><th>190 Fee</th><th>491 Fee</th><th>Priority Sectors</th></tr>
+        <tr><td><b>NSW</b></td><td>Sydney</td><td>❌</td><td>$300</td><td>$300</td><td>ICT, Engineering, Healthcare, Trades</td></tr>
+        <tr><td><b>VIC</b></td><td>Melbourne</td><td>❌</td><td>$0</td><td>$0</td><td>Healthcare, ICT, Engineering, Education</td></tr>
+        <tr><td><b>QLD</b></td><td>Brisbane</td><td>❌</td><td>$200</td><td>$200</td><td>Healthcare, Engineering, Trades, ICT</td></tr>
+        <tr><td><b>SA</b> ⭐</td><td>Adelaide</td><td>✅</td><td>$200</td><td>$200</td><td>Healthcare, ICT, Engineering, Trades, Accounting</td></tr>
+        <tr><td><b>WA</b></td><td>Perth</td><td>❌</td><td>$200</td><td>$200</td><td>Engineering, Mining, Healthcare, Trades</td></tr>
+        <tr><td><b>TAS</b> ⭐</td><td>Hobart</td><td>✅</td><td>$0</td><td>$0</td><td>Healthcare, Education, ICT, Trades</td></tr>
+        <tr><td><b>ACT</b></td><td>Canberra</td><td>❌</td><td>$300</td><td>N/A</td><td>ICT, Healthcare, Education</td></tr>
+        <tr><td><b>NT</b> ⭐</td><td>Darwin</td><td>✅</td><td>$0</td><td>$0</td><td>Healthcare, Education, Trades, Hospitality</td></tr>
+    </table>
+    <div class="info-card"><h4>💡 Pro Tips</h4><p>⭐ SA, TAS, NT are generally <b>easier to get nomination</b> and are fully regional (great for 491). NSW & VIC are highly competitive. Each state has unique requirements — always check their official website.</p></div>
+</div>
+
+<!-- DOCUMENT CHECKLIST -->
+<div id="pg-docs" class="page">
+    <h2>📝 Document Checklist</h2>
+    <p class="page-desc">Auto-generated checklist for your visa type</p>
+    <div class="form-group"><label>Visa Type</label><select id="dv"><option value="189">189 - Skilled Independent</option><option value="190">190 - Skilled Nominated</option><option value="491">491 - Skilled Regional</option><option value="482">482 - Employer Sponsored</option><option value="500">500 - Student</option><option value="partner">820/801 - Partner</option></select></div>
+    <button class="btn" onclick="genDocs()">📋 Generate Checklist</button>
+    <div id="dres"></div>
+</div>
+
+<!-- COST ESTIMATOR -->
+<div id="pg-costs" class="page">
+    <h2>💰 Cost Estimator</h2>
+    <p class="page-desc">Transparent cost breakdown for your migration journey</p>
+    <div class="form-row">
+        <div>
+            <div class="form-group"><label>Visa</label><select id="cv"><option value="189">189 - Skilled Independent ($4,640)</option><option value="190">190 - Skilled Nominated ($4,640)</option><option value="491">491 - Regional ($4,640)</option><option value="482">482 - Employer ($1,455)</option><option value="186">186 - Employer PR ($4,640)</option><option value="500">500 - Student ($1,600)</option><option value="partner">Partner ($8,850)</option></select></div>
+            <label class="cb-label"><input type="checkbox" id="cp">Including partner</label>
+            <label class="cb-label"><input type="checkbox" id="ca" checked>Include agent fees</label>
+        </div>
+        <div class="form-group"><label>Currency</label><select id="cc"><option value="1">AUD 🇦🇺</option><option value="0.65">USD 🇺🇸</option><option value="0.52">GBP 🇬🇧</option><option value="0.60">EUR 🇪🇺</option><option value="54">INR 🇮🇳</option><option value="86">NPR 🇳🇵</option><option value="36">PHP 🇵🇭</option><option value="180">PKR 🇵🇰</option></select></div>
+    </div>
+    <button class="btn" onclick="calcCost()">💰 Calculate</button>
+    <div id="cres"></div>
+</div>
+
+<!-- CHAT -->
+<div id="pg-chat" class="page">
+    <h2>💬 Migration Advisor</h2>
+    <p class="page-desc">Get instant answers — click a topic or type your question</p>
+    <div class="qbtns">
+        <span class="qbtn" onclick="aq('How are points calculated?')">Points</span>
+        <span class="qbtn" onclick="aq('Tell me about visa 189')">Visa 189</span>
+        <span class="qbtn" onclick="aq('Tell me about visa 190')">Visa 190</span>
+        <span class="qbtn" onclick="aq('Tell me about visa 491')">Visa 491</span>
+        <span class="qbtn" onclick="aq('What IELTS score?')">English tests</span>
+        <span class="qbtn" onclick="aq('How does employer sponsorship work?')">Employer</span>
+        <span class="qbtn" onclick="aq('How much does it cost?')">Costs</span>
+        <span class="qbtn" onclick="aq('How to get PR?')">PR pathways</span>
+        <span class="qbtn" onclick="aq('Skills assessment?')">Skills assessment</span>
+        <span class="qbtn" onclick="aq('Processing times?')">Processing times</span>
+        <span class="qbtn" onclick="aq('Student visa?')">Student</span>
+        <span class="qbtn" onclick="aq('Partner visa?')">Partner</span>
+    </div>
+    <div class="chat-box" id="cb"><div class="chat-msg chat-bot">👋 Welcome! I'm your migration advisor. Ask me anything about Australian visas, points, costs, or pathways.</div></div>
+    <div class="chat-row"><input type="text" id="ci" placeholder="Type your question..." onkeypress="if(event.key==='Enter')sc()"><button class="btn btn-gold" style="width:auto;margin:0" onclick="sc()">Send →</button></div>
+</div>
+
+<!-- VISA ENCYCLOPEDIA -->
+<div id="pg-visas" class="page">
+    <h2>📋 Visa Encyclopedia</h2>
+    <p class="page-desc">Comprehensive guide to Australian visa types</p>
+    <div class="vtabs">
+        <button class="vtab active" onclick="vt('sk',this)">🎯 Skilled</button>
+        <button class="vtab" onclick="vt('em',this)">💼 Employer</button>
+        <button class="vtab" onclick="vt('st',this)">🎓 Student</button>
+        <button class="vtab" onclick="vt('fm',this)">💑 Family</button>
+        <button class="vtab" onclick="vt('ot',this)">🌏 Other</button>
+    </div>
+    <div id="vc-sk" class="vtab-content active" style="display:block">
+        <div class="card card-accent"><h3>189 — Skilled Independent</h3><p><b>Permanent Residence</b> · Points: 65 min (80+ practical) · Fee: $4,640 · Processing: 6-12 months<br>MLTSSL only · Under 45 · Competent English · No sponsor needed · Direct PR</p></div>
+        <div class="card card-accent"><h3>190 — Skilled Nominated</h3><p><b>Permanent Residence</b> · Points: 65 min (+5 state bonus) · Fee: $4,640 · Processing: 6-12 months<br>MLTSSL + STSOL · State nomination required · Must live in state 2 years</p></div>
+        <div class="card card-accent"><h3>491 — Skilled Work Regional</h3><p><b>Provisional 5 years</b> · Points: 65 min (+15 bonus!) · Fee: $4,640 · Processing: 6-12 months<br>All lists · Regional only · PR via 191 after 3 years + $53,900/yr income</p></div>
+    </div>
+    <div id="vc-em" class="vtab-content">
+        <div class="card card-teal"><h3>482 — Temporary Skill Shortage</h3><p><b>Temporary 2-4yr</b> · Fee: $1,455 · Processing: 2-5 months · No points test<br>Employer sponsor · 2+ years experience · PR via 186 after 2-3 years</p></div>
+        <div class="card card-teal"><h3>186 — Employer Nomination Scheme</h3><p><b>Permanent Residence</b> · Fee: $4,640 · Processing: 6-12 months · Under 45<br>Direct Entry (3yr exp) or TRT stream (2-3yr on 482)</p></div>
+    </div>
+    <div id="vc-st" class="vtab-content">
+        <div class="card"><h3>500 — Student Visa</h3><p><b>Temporary</b> · Fee: $1,600 · Processing: 1-4 months<br>48hrs/fortnight work · Genuine Student requirement · Pathway: 485→skilled→PR</p></div>
+        <div class="card"><h3>485 — Temporary Graduate</h3><p><b>Temporary 2-6yr</b> · Fee: $1,895 · Processing: 3-8 months · Under 50<br>Post-study work rights · Competent English · Duration by qualification</p></div>
+    </div>
+    <div id="vc-fm" class="vtab-content">
+        <div class="card"><h3>820/801 — Partner Visa (Onshore)</h3><p><b>Temporary → Permanent</b> · Fee: $8,850 · Processing: 15-28 months<br>AU citizen/PR partner · Two stages · Work rights on bridging visa</p></div>
+        <div class="card"><h3>143 — Contributory Parent</h3><p><b>Permanent</b> · Fee: $4,990 + $43,600 second VAC · Processing: 5-7 years</p></div>
+    </div>
+    <div id="vc-ot" class="vtab-content">
+        <div class="card"><h3>600 — Visitor Visa</h3><p><b>Temporary</b> · Fee: $190 · Processing: 1-4 weeks · No work rights</p></div>
+        <div class="card"><h3>417 — Working Holiday</h3><p><b>Temporary 1yr</b> · Fee: $640 · Age 18-30 · Eligible countries · Can extend with regional work</p></div>
+        <div class="card"><h3>188 — Business Innovation</h3><p><b>Provisional 5yr</b> · Fee: $6,240 · State nomination required · PR via 888</p></div>
+    </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /container -->
+
+<script>
+// ===== DATA =====
+const occs=[
+{c:"261313",t:"Software Engineer",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"261312",t:"Developer Programmer",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"261311",t:"Analyst Programmer",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"263111",t:"Network & Systems Engineer",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"262112",t:"ICT Security Specialist",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,QLD,SA,WA,ACT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"261111",t:"ICT Business Analyst",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,QLD,SA,WA",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"262113",t:"Systems Administrator",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,SA",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Medium"},
+{c:"261314",t:"Software Tester",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,SA",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Medium"},
+{c:"135112",t:"ICT Project Manager",l:"MLTSSL",a:"ACS",f:530,cat:"ICT",s1:"NSW,VIC,QLD,SA",s4:"NSW,QLD,SA,WA,TAS,NT",d:"Medium"},
+{c:"233211",t:"Civil Engineer",l:"MLTSSL",a:"Engineers Australia",f:940,cat:"Engineering",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"233311",t:"Electrical Engineer",l:"MLTSSL",a:"Engineers Australia",f:940,cat:"Engineering",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"233512",t:"Mechanical Engineer",l:"MLTSSL",a:"Engineers Australia",f:940,cat:"Engineering",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"233111",t:"Chemical Engineer",l:"MLTSSL",a:"Engineers Australia",f:940,cat:"Engineering",s1:"NSW,VIC,QLD,SA,WA",s4:"NSW,QLD,SA,WA,TAS,NT",d:"Medium"},
+{c:"233214",t:"Structural Engineer",l:"MLTSSL",a:"Engineers Australia",f:940,cat:"Engineering",s1:"NSW,VIC,QLD,SA,WA,TAS",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"233213",t:"Quantity Surveyor",l:"MLTSSL",a:"AIQS",f:800,cat:"Engineering",s1:"NSW,VIC,QLD,SA,WA,TAS",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"254111",t:"Registered Nurse (Aged Care)",l:"MLTSSL",a:"ANMAC",f:600,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Critical"},
+{c:"254499",t:"Registered Nurse nec",l:"MLTSSL",a:"ANMAC",f:600,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Critical"},
+{c:"253111",t:"General Practitioner (GP)",l:"MLTSSL",a:"Medical Board",f:0,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Critical"},
+{c:"252511",t:"Physiotherapist",l:"MLTSSL",a:"APC",f:900,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"252411",t:"Occupational Therapist",l:"MLTSSL",a:"OTC",f:900,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"251511",t:"Hospital Pharmacist",l:"MLTSSL",a:"APharmC",f:1500,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"272511",t:"Social Worker",l:"MLTSSL",a:"AASW",f:550,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"234611",t:"Medical Laboratory Scientist",l:"MLTSSL",a:"AIMS",f:650,cat:"Healthcare",s1:"NSW,VIC,QLD,SA,WA,TAS",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"221111",t:"Accountant (General)",l:"MLTSSL",a:"CA/CPA/IPA",f:560,cat:"Accounting",s1:"NSW,VIC,SA,TAS,ACT",s4:"NSW,SA,TAS,NT",d:"Medium"},
+{c:"221112",t:"Management Accountant",l:"MLTSSL",a:"CA/CPA/IPA",f:560,cat:"Accounting",s1:"NSW,VIC,SA,TAS",s4:"NSW,SA,TAS,NT",d:"Medium"},
+{c:"221113",t:"Taxation Accountant",l:"MLTSSL",a:"CA/CPA/IPA",f:560,cat:"Accounting",s1:"NSW,VIC,SA,TAS",s4:"NSW,SA,TAS,NT",d:"Medium"},
+{c:"241111",t:"Early Childhood Teacher",l:"MLTSSL",a:"AITSL",f:480,cat:"Education",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"241411",t:"Secondary School Teacher",l:"MLTSSL",a:"AITSL",f:480,cat:"Education",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"241211",t:"Primary School Teacher",l:"STSOL",a:"AITSL",f:480,cat:"Education",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"241511",t:"Special Needs Teacher",l:"MLTSSL",a:"AITSL",f:480,cat:"Education",s1:"NSW,VIC,QLD,SA,WA,TAS,ACT,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"351311",t:"Chef",l:"MLTSSL",a:"TRA",f:400,cat:"Trades",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"334111",t:"Plumber (General)",l:"MLTSSL",a:"TRA",f:400,cat:"Trades",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"341111",t:"Electrician (General)",l:"MLTSSL",a:"TRA",f:400,cat:"Trades",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"331211",t:"Carpenter & Joiner",l:"MLTSSL",a:"TRA",f:400,cat:"Trades",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"Very High"},
+{c:"321211",t:"Motor Mechanic",l:"MLTSSL",a:"TRA",f:400,cat:"Trades",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"342111",t:"Aircon & Refrigeration Mechanic",l:"MLTSSL",a:"TRA",f:400,cat:"Trades",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"133111",t:"Construction Project Manager",l:"MLTSSL",a:"VETASSESS",f:630,cat:"Management",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"232111",t:"Architect",l:"MLTSSL",a:"AACA",f:1000,cat:"Architecture",s1:"NSW,VIC,QLD,SA,WA,TAS",s4:"NSW,QLD,SA,WA,TAS,NT",d:"Medium"},
+{c:"234711",t:"Veterinarian",l:"MLTSSL",a:"AVBC",f:1500,cat:"Science",s1:"NSW,VIC,QLD,SA,WA,TAS,NT",s4:"NSW,VIC,QLD,SA,WA,TAS,NT",d:"High"},
+{c:"225113",t:"Marketing Specialist",l:"STSOL",a:"VETASSESS",f:630,cat:"Management",s1:"NSW,VIC,SA",s4:"SA,TAS,NT",d:"Low"},
+{c:"141111",t:"Cafe/Restaurant Manager",l:"STSOL",a:"VETASSESS",f:630,cat:"Hospitality",s1:"SA,TAS,NT",s4:"NSW,QLD,SA,WA,TAS,NT",d:"Medium"},
+];
+
+// ===== NAVIGATION =====
+function go(id,el){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    document.getElementById('pg-'+id).classList.add('active');
+    if(el)el.classList.add('active');
+    if(id==='occ')sOcc(); if(id==='points')calcPts();
+}
+
+// ===== POINTS =====
+function cA(a){if(a>=25&&a<=32)return 30;if((a>=18&&a<=24)||(a>=33&&a<=39))return 25;if(a>=40&&a<=44)return 15;return 0;}
+function cO(y){return y>=8?15:y>=5?10:y>=3?5:0;}
+function cE(y){return y>=8?20:y>=5?15:y>=3?10:y>=1?5:0;}
+
+function calcPts(){
+    const age=+document.getElementById('pts-age').value;
+    const eng=+document.getElementById('pts-eng').value;
+    const edu=+document.getElementById('pts-edu').value;
+    const oe=+document.getElementById('pts-oe').value;
+    const ae=+document.getElementById('pts-ae').value;
+    document.getElementById('pav').textContent=age+' yrs';
+    document.getElementById('poev').textContent=oe+' yrs';
+    document.getElementById('paev').textContent=ae+' yrs';
+    const pp=+document.getElementById('pts-p').value;
+    const bd={Age:cA(age),English:Math.max(eng,0),Education:edu,'Overseas Exp':cO(oe),'Australian Exp':cE(ae),'AU Study':document.getElementById('cb-as').checked?5:0,STEM:document.getElementById('cb-st').checked?10:0,'Regional Study':document.getElementById('cb-rs').checked?5:0,NAATI:document.getElementById('cb-na').checked?5:0,'Prof Year':document.getElementById('cb-py').checked?5:0,Partner:pp};
+    const t=Object.values(bd).reduce((a,b)=>a+b,0);
+    const cl=eng<0?'var(--danger-dark)':t>=80?'var(--success)':t>=65?'var(--warning)':'var(--danger)';
+    const s=eng<0?'NOT ELIGIBLE':t>=80?'Competitive!':t>=65?'Meets Minimum':'Below Minimum';
+    document.getElementById('pc').style.borderColor=cl;document.getElementById('pc').style.color=cl;
+    document.getElementById('pt').textContent=t;document.getElementById('ps').textContent=s;
+    document.getElementById('v189').innerHTML=`<b>189:</b> ${t} pts ${t>=65?'✅':'❌'} ${t>=80?'<span style="color:var(--success);font-size:0.85em">(competitive)</span>':''}`;
+    document.getElementById('v190').innerHTML=`<b>190:</b> ${t+5} pts ${t+5>=65?'✅':'❌'} <span style="color:var(--mid-gray)">(+5 state)</span>`;
+    document.getElementById('v491').innerHTML=`<b>491:</b> ${t+15} pts ${t+15>=65?'✅':'❌'} <span style="color:var(--mid-gray)">(+15 regional)</span>`;
+    let bh='';const mx=30;
+    for(const[k,v]of Object.entries(bd))if(v>0)bh+=`<div class="bd-item"><div class="bd-label">${k}</div><div class="bd-bar-bg"><div class="bd-bar" style="width:${Math.min(v/mx*100,100)}%">${v}</div></div><div class="bd-pts">${v}</div></div>`;
+    document.getElementById('pbd').innerHTML=bh;
+    let ti='';
+    if(eng===0)ti+='<div class="warning-card">🗣️ <b>English → Proficient = +10 pts</b> | <b>→ Superior = +20 pts</b> — This is the #1 fastest way to boost your score!</div>';
+    else if(eng===10)ti+='<div class="info-card">🗣️ <b>English → Superior (IELTS 8+/PTE 79+) = +10 more pts</b></div>';
+    if(!document.getElementById('cb-na').checked)ti+='<div class="info-card">🌐 <b>NAATI Community Language = +5 pts</b></div>';
+    if(!document.getElementById('cb-py').checked)ti+='<div class="info-card">📋 <b>Professional Year = +5 pts</b></div>';
+    if(!document.getElementById('cb-as').checked)ti+='<div class="info-card">🎓 <b>AU Study (2+ yrs) = +5 pts</b></div>';
+    if(!document.getElementById('cb-st').checked)ti+='<div class="info-card">🔬 <b>STEM Research = +10 pts</b></div>';
+    if(eng<0)ti='<div class="not-eligible-card"><h4>⚠️ Functional English NOT sufficient for points-tested visas</h4><p>Minimum Competent English (IELTS 6.0 each) required.</p></div>';
+    document.getElementById('ptips').innerHTML=ti?'<h3 style="margin:18px 0 8px">💡 How to Improve</h3>'+ti:'<div class="eligible-card" style="margin-top:18px">🎉 <b>Excellent!</b> You\'re maximising most categories!</div>';
+}
+
+// ===== ASSESSMENT =====
+function runAssess(){
+    const nm=document.getElementById('an').value||'Applicant';
+    const age=+document.getElementById('aa').value,eng=document.getElementById('ae').value;
+    const edu=document.getElementById('aed').value,oe=+document.getElementById('aoe').value,ae=+document.getElementById('aae').value;
+    const ol=document.getElementById('aocc').value,emp=document.getElementById('aemp').checked;
+    const par=document.getElementById('apar').checked,as=document.getElementById('aas').checked;
+    const ep={Superior:20,Proficient:10,Competent:0,Functional:-1}[eng];
+    const ed={PhD:20,Bachelor:15,Diploma:10}[edu];
+    const pts=cA(age)+Math.max(ep,0)+ed+cO(oe)+cE(ae)+(as?5:0)+10;
+    const vs=[
+        {c:'189',n:'Skilled Independent (189)',t:'Permanent',f:4640,p:'6-12m',pt:true,mn:65,pr:80,ls:['MLTSSL'],al:45,dr:true,b:0},
+        {c:'190',n:'Skilled Nominated (190)',t:'Permanent',f:4640,p:'6-12m',pt:true,mn:65,pr:70,ls:['MLTSSL','STSOL'],al:45,dr:true,b:5},
+        {c:'491',n:'Skilled Regional (491)',t:'Provisional 5yr',f:4640,p:'6-12m',pt:true,mn:65,pr:65,ls:['MLTSSL','STSOL','ROL'],al:45,dr:false,pp:'191→PR',b:15},
+        {c:'482',n:'Employer Sponsored (482)',t:'Temporary 2-4yr',f:1455,p:'2-5m',pt:false,ls:['MLTSSL','STSOL'],ne:true,pp:'186→PR'},
+        {c:'186',n:'Employer Nomination (186)',t:'Permanent',f:4640,p:'6-12m',pt:false,ls:['MLTSSL','STSOL'],ne:true,al:45,dr:true},
+        {c:'485',n:'Graduate (485)',t:'Temporary 2-6yr',f:1895,p:'3-8m',pt:false,ns:true,al:50,pp:'Skilled visa'},
+        {c:'820',n:'Partner (820/801)',t:'Temp→Permanent',f:8850,p:'15-28m',pt:false,np:true,dr:true},
+        {c:'500',n:'Student (500)',t:'Temporary',f:1600,p:'1-4m',pt:false,pp:'485→Skilled→PR'},
+    ];
+    let eh='',nh='',ec=0;
+    vs.forEach(v=>{
+        let ok=true,is=[];let vp=pts+(v.b||0);
+        if(v.al&&age>=v.al){ok=false;is.push(`Under ${v.al} required (you: ${age})`);}
+        if(v.pt&&vp<v.mn){ok=false;is.push(`Need ${v.mn} pts (you: ${vp})`);}
+        if(v.ls&&!v.ls.includes(ol)){ok=false;is.push(`Occupation not on ${v.ls.join('/')}`);}
+        if(v.ne&&!emp){ok=false;is.push('Needs employer sponsor');}
+        if(v.np&&!par){ok=false;is.push('Needs AU partner');}
+        if(v.ns&&!as){ok=false;is.push('Needs AU qualification');}
+        if(ep<0&&v.pt){ok=false;is.push('Min Competent English');}
+        if(ok){ec++;const pr=v.dr?'🟢 Direct PR':`🔵 ${v.pp||'Temporary'}`;const ps=v.pt?` · Points: ${vp}`:'';
+        eh+=`<div class="eligible-card"><h4>✅ ${v.n}</h4><p><b>${v.t}</b> · Fee: ${v.f.toLocaleString()}${ps} · Processing: ${v.p}</p><p>${pr}</p>${v.pt&&vp<(v.pr||v.mn)?`<p style="color:#744210;font-size:0.85em">⚠️ Competitive minimum ~${v.pr}+ pts</p>`:''}</div>`;}
+        else{nh+=`<div class="not-eligible-card"><h4>❌ ${v.n}</h4>${is.map(i=>`<p style="font-size:0.85em">• ${i}</p>`).join('')}</div>`;}
+    });
+    let ph='';
+    if(pts>=80&&age<45&&ol==='MLTSSL') ph+=`<div class="card card-accent"><h3>🎯 Path 1: Direct 189</h3><p><b>8-14 months</b> · $8K-$14K · ${pts>=90?'High':'Medium'} likelihood</p><ol style="padding-left:20px;line-height:2;font-size:0.9em"><li>Skills assessment</li><li>English test</li><li>Submit EOI</li><li>Receive invitation</li><li>Lodge visa</li><li>Health & character</li><li>✅ PR granted!</li></ol></div>`;
+    if(pts+5>=65&&age<45) ph+=`<div class="card card-teal"><h3>🏛️ Path: 190 State Nominated</h3><p><b>10-16 months</b> · $8K-$15K · Points with nomination: ${pts+5}</p><ol style="padding-left:20px;line-height:2;font-size:0.9em"><li>Skills assessment</li><li>State nomination</li><li>Submit EOI</li><li>Lodge visa</li><li>✅ PR (2yr state commitment)</li></ol></div>`;
+    if(pts+15>=65&&age<45) ph+=`<div class="card card-accent"><h3>🌾 Path: 491 Regional → 191 PR</h3><p><b>3.5-5 years</b> · $9K-$15K · Points with nomination: ${pts+15}</p><ol style="padding-left:20px;line-height:2;font-size:0.9em"><li>Skills assessment</li><li>Regional nomination (+15 pts)</li><li>Lodge 491</li><li>Live/work regional 3 years</li><li>Earn $53,900+/yr</li><li>✅ Apply 191 → PR!</li></ol></div>`;
+    if(emp) ph+=`<div class="card card-teal"><h3>💼 Path: 482 → 186 Employer Sponsored</h3><p><b>2.5-4 years</b> · $5K-$12K</p><ol style="padding-left:20px;line-height:2;font-size:0.9em"><li>Employer sponsors</li><li>Lodge 482</li><li>Work 2-3 years</li><li>✅ 186 → PR!</li></ol></div>`;
+    const rpt=`AUSTRALIAN MIGRATION ASSESSMENT REPORT\nGenerated: ${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}\nClient: ${nm}\nAge: ${age} | English: ${eng} | Education: ${edu}\nExperience: ${oe}yr overseas, ${ae}yr AU\n\nPOINTS: ${pts} (base) | ${pts+5} (190) | ${pts+15} (491)\nELIGIBLE VISAS: ${ec}\n\nNEXT STEPS:\n1. Verify occupation\n2. Skills assessment\n3. English test\n4. Submit EOI\n5. Lodge visa\n\nhttps://immi.homeaffairs.gov.au | https://www.mara.gov.au`;
+    document.getElementById('ares').innerHTML=`
+        <div class="res-hdr">📊 Assessment Results — ${nm}</div>
+        <div class="metrics"><div class="metric"><div class="value" style="${pts>=80?'background:linear-gradient(135deg,#38B2AC,#2EC4B6)':pts>=65?'background:linear-gradient(135deg,#D69E2E,#ECC94B)':'background:linear-gradient(135deg,#E53E3E,#FC8181)'};-webkit-background-clip:text;-webkit-text-fill-color:transparent">${pts}</div><div class="label">Base Points</div></div>
+        <div class="metric"><div class="value">${pts+5}</div><div class="label">With 190 (+5)</div></div>
+        <div class="metric"><div class="value">${pts+15}</div><div class="label">With 491 (+15)</div></div>
+        <div class="metric"><div class="value" style="background:linear-gradient(135deg,#38B2AC,#38A169);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${ec}</div><div class="label">Eligible Visas</div></div></div>
+        <div class="res-hdr">✅ Eligible (${ec})</div>${eh}
+        <div class="coll" onclick="this.nextElementSibling.classList.toggle('open')"><span>❌ Not Currently Eligible</span><span>▼</span></div><div class="coll-body">${nh}</div>
+        ${ph?'<div class="res-hdr">🗺️ Recommended Pathways</div>'+ph:''}
+        <div style="margin-top:22px"><button class="btn btn-gold" onclick="dl(\`${rpt.replace(/`/g,"'")}\`,'${nm}')">📄 Download Assessment Report</button></div>`;
+}
+function dl(t,n){const b=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`AusMigrate_${n}_${new Date().toISOString().split('T')[0]}.txt`;a.click();}
+
+// ===== OCCUPATION SEARCH =====
+function sOcc(){
+    const q=(document.getElementById('os').value||'').toLowerCase(),cat=document.getElementById('oc').value;
+    const r=occs.filter(o=>{const mq=!q||o.t.toLowerCase().includes(q)||o.c.includes(q);const mc=!cat||o.cat===cat;return mq&&mc;});
+    let h=`<p style="margin:10px 0;font-size:0.9em"><b>${r.length} result(s) found</b></p>`;
+    r.forEach(o=>{
+        const vl=o.l==='MLTSSL'?'189✅ 190✅ 491✅ 482✅ 186✅':'189❌ 190✅ 491✅ 482✅';
+        const dc={'Critical':'demand-critical','Very High':'demand-veryhigh','High':'demand-high','Medium':'demand-medium','Low':'demand-low'}[o.d]||'';
+        h+=`<div class="coll" onclick="this.nextElementSibling.classList.toggle('open')"><span>📌 <b>${o.t}</b> · ${o.c} · ${o.l} · ${o.cat} ${o.d?`<span class="demand-badge ${dc}">${o.d}</span>`:''}</span><span>▼</span></div>
+        <div class="coll-body"><table><tr><td><b>ANZSCO</b></td><td>${o.c}</td><td><b>List</b></td><td>${o.l}</td></tr>
+        <tr><td><b>Authority</b></td><td>${o.a}</td><td><b>Fee</b></td><td>${o.f}</td></tr>
+        <tr><td><b>Visas</b></td><td colspan="3">${vl}</td></tr>
+        <tr><td><b>190 States</b></td><td colspan="3">${o.s1}</td></tr>
+        <tr><td><b>491 States</b></td><td colspan="3">${o.s4}</td></tr></table></div>`;
+    });
+    document.getElementById('ores').innerHTML=h;
+}
+
+// ===== DOCUMENTS =====
+function genDocs(){
+    const v=document.getElementById('dv').value;const d={};
+    d['🆔 Identity']=['☐ Valid passport (certified)','☐ Birth certificate','☐ National ID','☐ Passport photos'];
+    d['🛡️ Character']=['☐ Police clearance - home country','☐ Police clearance - each country 12+ months','☐ AFP check (if lived in AU)','☐ Form 80 & 1221 (if requested)'];
+    d['🏥 Health']=['☐ Panel physician exam','☐ Chest X-ray','☐ HIV test','☐ Vaccination records'];
+    if(['189','190','491'].includes(v)){
+        d['📋 Skills']=['☐ Positive assessment letter','☐ ANZSCO confirmation'];
+        d['🎓 Education']=['☐ Degree certificates','☐ Transcripts (all years)','☐ Professional registrations'];
+        d['🗣️ English']=['☐ IELTS/PTE/TOEFL results (within 3 years)'];
+        d['💼 Employment']=['☐ Reference letters (letterhead, signed, duties, dates)','☐ Contracts','☐ Payslips (first/mid/last per job)','☐ Tax records','☐ CV/Resume','☐ Statutory declarations (if needed)'];
+        d['📝 Points Evidence']=['☐ All supporting documents','☐ NAATI cert','☐ Prof Year letter','☐ AU study evidence'];
+    }
+    if(v==='190')d['🏛️ State']=['☐ Nomination approval','☐ State-specific docs','☐ Commitment statement'];
+    if(v==='491')d['🌾 Regional']=['☐ Regional nomination','☐ Intention statement'];
+    if(v==='482')d['💼 Employer']=['☐ Nomination approval','☐ Contract','☐ Position description','☐ Labour market testing'];
+    if(v==='500'){d['📚 Enrolment']=['☐ CoE','☐ Offer letter','☐ Previous transcripts'];d['💰 Financial']=['☐ Bank statements (~$24,505/yr)','☐ Scholarship/loan letters'];d['📝 GS']=['☐ Written GS statement','☐ Career plan'];d['🏥 OSHC']=['☐ OSHC certificate'];}
+    if(v==='partner'){d['💑 Relationship']=['☐ Marriage certificate','☐ Joint bank statements','☐ Joint lease/mortgage','☐ Photos together','☐ Travel evidence','☐ Communication records'];d['📝 Declarations']=['☐ Form 888 (2+ AU witnesses)'];d['🙋 Sponsor']=['☐ Sponsor citizenship/PR','☐ Sponsor passport','☐ Sponsor police clearance','☐ Form 40SP'];}
+    let tt=Object.values(d).flat().length,h=`<div class="eligible-card" style="margin:14px 0"><h4>📋 ${tt} items across ${Object.keys(d).length} categories</h4></div>`;
+    let tx=`DOCUMENT CHECKLIST — Visa ${v}\n${'='.repeat(50)}\n`;
+    for(const[c,items]of Object.entries(d)){
+        h+=`<div class="coll" onclick="this.nextElementSibling.classList.toggle('open')"><span>${c} (${items.length})</span><span>▼</span></div><div class="coll-body open">${items.map(i=>`<p style="padding:4px 0;border-bottom:1px solid var(--light-gray);font-size:0.9em">${i}</p>`).join('')}</div>`;
+        tx+=`\n${c}\n${items.join('\n')}\n`;
+    }
+    h+=`<button class="btn" style="margin-top:14px" onclick="dl(\`${tx.replace(/`/g,"'")}\`,'checklist_${v}')">📥 Download Checklist</button>`;
+    document.getElementById('dres').innerHTML=h;
+}
+
+// ===== COSTS =====
+function calcCost(){
+    const v=document.getElementById('cv').value,p=document.getElementById('cp').checked;
+    const ag=document.getElementById('ca').checked,r=+document.getElementById('cc').value;
+    const cn=document.getElementById('cc').options[document.getElementById('cc').selectedIndex].text.split(' ')[0];
+    const f={189:{b:4640,p:2320},190:{b:4640,p:2320},491:{b:4640,p:2320},482:{b:1455,p:730},186:{b:4640,p:2320},500:{b:1600,p:0},partner:{b:8850,p:0}};
+    const af={189:4000,190:4500,491:4500,482:3500,186:5000,500:2000,partner:6000};
+    const c=f[v],cs={};
+    cs['Visa Fee (Primary)']=c.b;if(p&&c.p)cs['Visa Fee (Partner)']=c.p;
+    if(['189','190','491','186'].includes(v))cs['Skills Assessment']=600;
+    cs['English Test']=400;cs['Health Exam']=p?800:400;cs['Police Clearances']=150;
+    if(['190','491'].includes(v))cs['State Nomination Fee']=250;
+    if(ag)cs['Migration Agent']=af[v]||3000;cs['Translations & Misc']=500;
+    const t=Object.values(cs).reduce((a,b)=>a+b,0);
+    let h=`<div class="metrics" style="margin:18px 0"><div class="metric"><div class="value" style="background:linear-gradient(135deg,#38A169,#2EC4B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${t.toLocaleString()}</div><div class="label">Total AUD</div></div>${r!==1?`<div class="metric"><div class="value">${cn} ${Math.round(t*r).toLocaleString()}</div><div class="label">Converted</div></div>`:''}</div>`;
+    h+='<table><tr><th>Item</th><th>AUD</th>';if(r!==1)h+=`<th>${cn}</th>`;h+='</tr>';
+    for(const[i,a]of Object.entries(cs)){h+=`<tr><td>${i}</td><td>${a.toLocaleString()}</td>`;if(r!==1)h+=`<td>${Math.round(a*r).toLocaleString()}</td>`;h+='</tr>';}
+    h+=`<tr style="font-weight:700;background:var(--off-white)"><td>TOTAL</td><td>${t.toLocaleString()}</td>`;if(r!==1)h+=`<td>${Math.round(t*r).toLocaleString()}</td>`;h+='</tr></table>';
+    h+='<div class="warning-card"><b>⚠️</b> Estimates only. Additional costs: travel, accommodation, courier, notarisation, and living costs during processing.</div>';
+    document.getElementById('cres').innerHTML=h;
+}
+
+// ===== CHAT =====
+function aq(q){document.getElementById('ci').value=q;sc();}
+function sc(){const i=document.getElementById('ci'),q=i.value.trim();if(!q)return;i.value='';const b=document.getElementById('cb');b.innerHTML+=`<div class="chat-msg chat-user">${q}</div><div class="chat-msg chat-bot">${gr(q)}</div>`;b.scrollTop=b.scrollHeight;}
+function gr(q){const l=q.toLowerCase();
+if(l.match(/point|score|calc/))return`📊 <b>Points (189/190/491):</b><br>Min: 65 | Competitive 189: 80-95+<br><br>• Age: 15-30 • English: 0-20 • Education: 10-20<br>• Overseas: 0-15 • AU exp: 0-20 • Partner: 0-10<br>• Single: 10 • NAATI/PY/Study: 5 each • STEM: 10<br>• 190: +5 bonus • 491: +15 bonus<br><br>👉 Use <b>Points Calculator</b> for your score`;
+if(l.match(/189|independent/))return`🎯 <b>189 Skilled Independent:</b><br>Direct PR | 65 pts (practical ~80+) | MLTSSL only<br>Under 45 | Competent English | $4,640 | 6-12 months<br>No sponsor needed. Very competitive.`;
+if(l.match(/190|nominated/))return`🏛️ <b>190 State Nominated:</b><br>PR | 65 pts (+5 state bonus) | MLTSSL+STSOL<br>Must live in state 2 years | $4,640<br>💡 SA, TAS, NT easier to get nomination`;
+if(l.match(/491|regional/))return`🌾 <b>491 Regional:</b><br>5yr provisional | 65 pts (+15 bonus!) | All lists<br>PR via 191 after 3yr + $53,900/yr | $4,640<br>💡 Best for lower-point applicants`;
+if(l.match(/employer|sponsor|482|186/))return`💼 <b>Employer Sponsored:</b><br>482: $1,455, 2-4yr, no points test<br>186: $4,640, direct PR<br>482→186 TRT after 2-3 years<br>💡 No points test needed!`;
+if(l.match(/english|ielts|pte/))return`🗣️ <b>English:</b><br>Superior: IELTS 8+/PTE 79+ = 20pts<br>Proficient: IELTS 7+/PTE 65+ = 10pts<br>Competent: IELTS 6+/PTE 50+ = 0pts<br>💡 PTE often easier. English = fastest way to gain points!`;
+if(l.match(/cost|fee|money/))return`💰 <b>Costs:</b><br>Skilled: $8K-$15K total | Partner: $14K-$20K<br>Student: $60K-$120K (incl tuition)<br>👉 Use <b>Cost Estimator</b> for breakdown`;
+if(l.match(/pr|permanent|citizen/))return`🏡 <b>PR Pathways:</b><br>Direct: 189, 190, 186, Partner<br>Provisional→PR: 491→191, 482→186<br>Student→PR: 500→485→skilled visa<br>PR→Citizenship: 4 yrs in AU + test`;
+if(l.match(/student|study|500/))return`🎓 <b>Student:</b><br>500→485→skilled→PR | Fee: $1,600<br>Work: 48hrs/fortnight | GS requirement<br>Timeline to PR: 4-6 years`;
+if(l.match(/partner|spouse|820|wife|husband/))return`💑 <b>Partner:</b><br>820→801 (onshore) | 309→100 (offshore)<br>Fee: $8,850 | Processing: 15-28 months<br>Work rights on bridging visa`;
+if(l.match(/process|long|wait|time/))return`⏱️ <b>Processing:</b><br>189: 6-12m | 190: 6-12m | 491: 6-14m<br>482: 2-5m | 186: 6-14m | 500: 1-4m<br>Partner: 15-28m`;
+if(l.match(/skill.*assess|acs|vetassess/))return`📋 <b>Skills Assessment:</b><br>ACS (IT): $530 | Engineers AU: $940<br>VETASSESS: $630 | TRA (Trades): $400<br>ANMAC (Nursing): $600 | AITSL (Teaching): $480`;
+return`🤔 Try asking about: <b>points, visa 189/190/491, English tests, costs, employer sponsorship, PR pathways, student visa, partner visa, processing times, or skills assessment</b>`;}
+
+// ===== VISA TABS =====
+function vt(id,el){document.querySelectorAll('.vtab-content').forEach(t=>t.style.display='none');document.querySelectorAll('.vtab').forEach(t=>t.classList.remove('active'));document.getElementById('vc-'+id).style.display='block';el.classList.add('active');}
+
+// ===== INIT =====
+window.onload=()=>{calcPts();sOcc();};
+</script>
+
+</body>
+</html>
